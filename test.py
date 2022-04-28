@@ -1,9 +1,9 @@
-from binarytree import BinaryTree
-"""from bktree import BKTree
+#from binarytree import BinaryTree
+#from bktree import BKTree
 from redblacktree import RedBlackTree
-from metrics import levenshtein_distance_DP
-from metrics import levenshtein_distance_recursive
-"""
+#from metrics import levenshtein_distance_DP
+#from metrics import levenshtein_distance_recursive
+
 
 import pickle
 
@@ -50,7 +50,6 @@ def test_binarytree():
     BT.insert('1','b')
     BT.insert('1','c')
     
-    print(BT._root._values)
     if len(BT.get('1')) != 3:
         test_passed = False
     
@@ -129,7 +128,7 @@ def test_redblacktree():
                     test_passed = False
             if not node._black == target['b']:
                 test_passed = False
-
+    
     RBT = RedBlackTree()
     RBT.insert('1','a')
     RBT.insert('1','b')

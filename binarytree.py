@@ -37,7 +37,8 @@ class BinaryTree():
         elif (key<y._key):
             y._left=BinaryTreeNode(key,value)
         else: 
-            y._right=BinaryTreeNode(key,value)          
+            y._right=BinaryTreeNode(key,value)
+        return          
                       
     def get(self, key):
         it= self._root
