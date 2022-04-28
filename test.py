@@ -1,7 +1,7 @@
 #from binarytree import BinaryTree
 #from bktree import BKTree
-from redblacktree import RedBlackTree
-#from metrics import levenshtein_distance_DP
+#from redblacktree import RedBlackTree
+from metrics import levenshtein_distance_DP
 #from metrics import levenshtein_distance_recursive
 
 
@@ -154,8 +154,10 @@ def test_levenshtein(fnc):
     strings2 = test_database['strings2']
     distances = test_database['distances']
     N = test_database['N']
-
+    
+    print(N)
     for i in range(N):
+        print(i)
         if distances[i] != fnc(strings1[i],strings2[i]):
             test_passed = False
 
