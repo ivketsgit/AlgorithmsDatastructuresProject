@@ -41,11 +41,11 @@ class RedBlackTree():
         elif (key<y._key):
             y._left=RedBlackTreeNode(key,value)
             y._left._parent=y
-            self.fixInsert(y._left)
+            self.insertionfixup(y._left)
         else: 
             y._right=RedBlackTreeNode(key,value)
             y._right._parent=y
-            self.fixInsert(y._right)
+            self.insertionfixup(y._right)
         
         return
                             
@@ -83,7 +83,7 @@ class RedBlackTree():
         node._parent = it
         return
     
-    def fixInsert(self, k):
+    def insertionfixup(self, k):
         while k._parent._black == False:
             
             if(k==None or k==self._root):
