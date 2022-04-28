@@ -13,10 +13,9 @@ def test_binarytree():
     test_passed = True
     test_database = pickle.load( open( 'testdatabase.p', 'rb' ) )
     test_database = test_database['binarytree']
-    
     keys = test_database['keys']
     result = test_database['result']
-
+    
     BT = BinaryTree()
     for key in keys:
         BT.insert(key,None)
@@ -50,11 +49,12 @@ def test_binarytree():
     BT.insert('1','a')
     BT.insert('1','b')
     BT.insert('1','c')
-
+    
+    print(BT._root._values)
     if len(BT.get('1')) != 3:
         test_passed = False
     
-        
+    
     return test_passed
 
 def test_bktree():

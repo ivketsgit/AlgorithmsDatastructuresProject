@@ -24,6 +24,9 @@ class BinaryTree():
         y=None
         x=self._root
         while(x!=None):
+            if(x._key==key):
+                x._values.append(value)
+                return
             y=x
             if(key<x._key):
                 x=x._left
