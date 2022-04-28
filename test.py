@@ -155,9 +155,7 @@ def test_levenshtein(fnc):
     distances = test_database['distances']
     N = test_database['N']
     
-    print(N)
     for i in range(N):
-        print(i)
         if distances[i] != fnc(strings1[i],strings2[i]):
             test_passed = False
 
