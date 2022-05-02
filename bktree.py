@@ -37,6 +37,7 @@ class BKTree:
                 return
 
     def get(self, key, max_dist = 1):
+        print(self._distance_function(key, key))
         node_queue = [self._root]
         results = []
         while len(node_queue) != 0:
@@ -45,11 +46,9 @@ class BKTree:
             if k <= max_dist:
                 results.append((current._key, k))
             for node in current._children:
-                if node <= k + max_dist <= node:
+                if k - max_dist <= node <= k + max_dist:
                     node_queue.append(current._children[node])
-
         return results
-
 
 
 
