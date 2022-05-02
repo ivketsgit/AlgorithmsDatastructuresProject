@@ -1,8 +1,8 @@
 #from binarytree import BinaryTree
-#from bktree import BKTree
+from bktree import BKTree
 #from redblacktree import RedBlackTree
 from metrics import levenshtein_distance_DP
-#from metrics import levenshtein_distance_recursive
+from metrics import levenshtein_distance_recursive
 
 
 import pickle
