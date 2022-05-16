@@ -22,8 +22,6 @@ class RedBlackTree():
         return self._count
         
     def insert(self, key, value):
-        if(value==None or key==None):
-            return 
         y=None
         x=self._root
         while(x!=None):
@@ -41,10 +39,12 @@ class RedBlackTree():
         elif (key<y._key):
             y._left=RedBlackTreeNode(key,value)
             y._left._parent=y
+            self._count += 1
             self.insertionfixup(y._left)
         else: 
             y._right=RedBlackTreeNode(key,value)
             y._right._parent=y
+            self._count += 1
             self.insertionfixup(y._right)
         
         return
@@ -96,37 +96,57 @@ class RedBlackTree():
                 self._root._black=True
                 return
             
-            if k._parent == k._parent._parent._right:           
-                if k._parent._parent._left._black == False:                        
-                    k._parent._parent._left._black = True                         
-                    k._parent._black = True
-                    k._parent._parent._black = False            
-                    k = k._parent._parent  
-                                    
-                else:
-                    
+            if k._parent == k._parent._parent._right:  
+                if k._parent._parent._left == None:
                     if k == k._parent._left:               
                         k = k._parent
                         self._right_rotate(k)                      
                     k._parent._black = True
                     k._parent._parent._black = False
                     self._left_rotate(k._parent._parent)
-            else:  
-                             
-                if k._parent._parent._right._black == False:                         
-                    k._parent._parent._right._black = True                          
-                    k._parent._black = True
-                    k._parent._parent._black = False            
-                    k = k._parent._parent   
-                                   
                 else:
-                    
+                    if k._parent._parent._left._black == False:                        
+                        k._parent._parent._left._black = True                         
+                        k._parent._black = True
+                        k._parent._parent._black = False            
+                        k = k._parent._parent  
+
+                    else:
+                        if k == k._parent._left:               
+                            k = k._parent
+                            self._right_rotate(k)                      
+                        k._parent._black = True
+                        k._parent._parent._black = False
+                        self._left_rotate(k._parent._parent)
+            else:  
+                if k._parent._parent._right == None:
                     if k == k._parent._right:              
                         k = k._parent
                         self._left_rotate(k)                       
-                    k.parent._black = True
-                    k.parent._parent._black = False
+                    k._parent._black = True
+                    k._parent._parent._black = False
                     self._right_rotate(k._parent._parent)
+                else:
+                    if k._parent._parent._right._black == False:                         
+                        k._parent._parent._right._black = True                          
+                        k._parent._black = True
+                        k._parent._parent._black = False            
+                        k = k._parent._parent   
+
+                    else:
+
+                        if k == k._parent._right:              
+                            k = k._parent
+                            self._left_rotate(k)                       
+                        k._parent._black = True
+                        k._parent._parent._black = False
+                        self._right_rotate(k._parent._parent)
+            if self._root == k:
+                break
+            if k._parent == None:
+                break
+            if k._parent._parent == None:
+                break
                     
         self._root._black = True 
         return 
